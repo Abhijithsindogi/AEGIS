@@ -1,0 +1,15 @@
+# Sources, provenance and interpretation
+
+| Source | Use | Access / freshness / constraints |
+|---|---|---|
+| © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [Geofabrik Southern Zone](https://download.geofabrik.de/asia/india/southern-zone/) | Road nodes, segments, direction/access tags, waterways, mapped point facilities | Downloadable regional PBF, usually daily. No API key. OSM data and the bundled derived database are distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). `geo/package.py` reproduces the transformation. Geofabrik is the distributor, not a road-condition authority. |
+| [NDMA SACHET Karnataka public CAP feed](https://sachet.ndma.gov.in/CapFeed) | Official bulletin snapshots | Public subscription index; no key was required when inspected. Index returned HTML with CAP links, not RSS XML on this host. Client accepts only the exact HTTPS government CAP document URL pattern, Actual/Public messages, and a bounded number of items. No guaranteed update interval or completeness. Source linked per bulletin. No permanent archive is redistributed with the app. Verify terms before republishing a feed. |
+| [Ready.gov emergency kit](https://www.ready.gov/kit), [flood preparedness](https://www.ready.gov/floods) | Short offline household checklist | Paraphrased general guidance, not official translations or locally applicable evacuation orders. Kannada and Hindi checklist text needs local reviewer sign-off before field distribution. |
+| [Emergency Response Support System](https://112.gov.in/) | India emergency number 112 | OS dialler only; no automatic calls, development dispatches or delivery assertions. |
+| Operator observations | Verified closures and facility operational status | Deployment-specific role credential, source label, verification/observation time and expiry. No data configured by default. Only grant this role to an authority permitted to publish these observations. |
+
+The bundled source snapshot is `southern-zone-261211.osm.pbf`, provider MD5 `3b6f815d2d85bc5c8b8ac709a477d493`, replication time `2026-12-11T21:21:20Z`. MD5 is a provider download check, not an authentication mechanism. Published cells use SHA-256 and HTTPS.
+
+All package coordinates are latitude/longitude in WGS84 (EPSG:4326). GeoJSON and PostGIS point constructors use **longitude first**. OSM node and way identifiers are not interchangeable. Facility edit timestamps indicate a map edit, not a confirmed operational check. The app does not infer shelter status, hospital capacity, medical advice or road closure from an amenity, CAP area or susceptibility classification.
+
+**Unavailable integrations:** no separately approved IMD/CWC telemetry feed, live rain gauge, Sentinel observation pipeline, DEM, verified shelter inventory, relief-centre list or labelled flood training set is configured. Satellite observation, historical susceptibility, a verified closure and a community report are different evidence types. No simulated alerts or flood model outputs ship in the production data.

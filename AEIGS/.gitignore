@@ -1,0 +1,9 @@
+.gradle/
+**/build/
+**/target/
+local.properties
+.env
+*.jks
+*.pbf
+__pycache__/
+packages/
